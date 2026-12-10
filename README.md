@@ -1,136 +1,131 @@
-<h1 align="center">Mazer Dashboard</h1>
+# PulseOps Console — Customized Mazer Admin Dashboard
 
-![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
+A customized, data-driven SaaS Operations & Analytics dashboard built by adapting [**Mazer**](https://github.com/zuramai/mazer) (Bootstrap 5 + Vite + Nunjucks + SCSS + ES6).
 
-<p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>
-<div align="center">
+This project implements a cohesive SaaS operations console (**PulseOps**) with custom UI/UX theming, responsive Bootstrap 5 layouts, interactive ApexCharts visualizations, and an asynchronous ES6 REST-style API layer backed by `public/data.json`.
 
-[![All Contributors](https://img.shields.io/github/contributors/zuramai/mazer)](https://github.com/zuramai/mazer/graphs/contributors)
-![GitHub last commit](https://img.shields.io/github/last-commit/zuramai/mazer.svg)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/zuramai/mazer)
-[![License](https://img.shields.io/github/license/zuramai/mazer.svg)](LICENSE)
+---
 
-</div>
+## Key Customizations & Features
 
-<p align="center">
-	<a href="http://zuramai.github.io/mazer/demo">Demo Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="http://zuramai.github.io/mazer/docs">Documentation Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="https://github.com/zuramai/mazer/blob/main/README_INDONESIAN.md">Indonesian README</a>&nbsp;&nbsp;&nbsp;
-</p>
+### 1. UI/UX & Theme Customization
+- **Modern SaaS Palette (Light & Dark Modes)**:
+  - Updated primary, semantic, surface, and sidebar tokens in `src/assets/scss/_variables.scss` and `src/assets/scss/themes/dark/_variables-dark.scss` (`#4f46e5` Indigo primary, `#0ea5e9` Sky, `#10b981` Emerald, `#f59e0b` Amber, `#ef4444` Rose, slate dark-mode surfaces).
+  - Added custom component styles in `src/assets/scss/components/_pulseops.scss` and dark-mode refinements in `src/assets/scss/themes/dark/_mazer-dark.scss` (KPI cards, animated status dots, translucent semantic pills, API telemetry bar, skeleton loading shimmers, and JSON inspector viewer).
+- **Custom Brand Identity & Unified App Shell**:
+  - Replaced logo & favicon SVGs (`src/assets/static/images/logo/logo.svg`, `favicon.svg`) and updated `src/layouts/sidebar.html` with an adaptive brand lockup.
+  - Upgraded `src/layouts/master.html` into a sticky top operations navbar (`layout-navbar navbar-fixed`) shared across all pages, featuring:
+    - Responsive sidebar drawer toggle
+    - Global quick search bar (debounced live filtering + cross-page redirect)
+    - Persistent cluster scope switcher (`All Clusters`, `US-East Prod`, `EU-West Prod`, `Staging EU-1`)
+    - Live Alerts dropdown hydrated from `data.json` with unread count & **Mark read** action
+    - Operator profile menu with **Reset Demo Data** action
+- **Customized Navigation & Pages**:
+  - Reorganized `src/sidebar-items.json` to spotlight **Operations Overview** (`src/index.html`) and a dedicated **Audit & Event Ledger** (`src/operations-audit.html`) while preserving Mazer's UI Reference pages.
+  - Updated `src/account-profile.html` to hydrate operator profile metadata from the shared API layer.
 
+### 2. Data-Driven Architecture (`data.json` & ES6 API Service)
+- **External Dataset (`public/data.json`)**:
+  - Served at `./data.json` in both dev (`npm run dev`) and production (`dist/data.json` via `vite.config.js` `publicDir` configuration).
+  - Contains operator metadata, unread alerts, multi-region cluster health metrics, cluster-specific KPI cards, 6M/12M revenue & API throughput time series, regional traffic sparklines, plan distribution ratios, team engineering activity, and 12 detailed operational/billing ledger records with nested JSON payloads.
+- **ES6 Mock REST API (`src/assets/static/js/services/dashboardApi.js`)**:
+  - Fetches `./data.json` asynchronously via `fetch()` with loading states and error banner fallback.
+  - Simulates REST endpoints (`GET /api/v1/overview`, `GET /api/v1/events`, `POST /api/v1/events`, `PATCH /api/v1/events/:id`, `PATCH /api/v1/notifications/read-all`) with live latency tracking broadcast via `CustomEvent` to the UI telemetry bar.
+  - Persists interactive user mutations (logging new events, updating incident status, marking alerts read, switching clusters) in `localStorage`, with one-click reset back to clean `data.json`.
+  - Includes RFC-4180 CSV export (`exportEventsCsv`) and HTML escaping (`escapeHtml`) to prevent XSS on user-submitted event fields.
 
-## Installation
+### 3. Interactive Components
+- **Operations Overview (`src/index.html` + `src/assets/static/js/pages/dashboard.js`)**:
+  - 4 cluster-reactive KPI cards with skeleton shimmers
+  - Combo Bar + Area ApexChart (**Revenue & API Throughput**) with `6M` / `12M` switcher and automatic Light/Dark theme re-theming
+  - 4 **Regional Traffic** sparkline charts & **Revenue by Tier** donut chart
+  - Live **Cluster Health** progress monitors (CPU, memory, uptime, P95 latency)
+  - Interactive **Recent Operations & Billing** table with row-click **Event Detail Inspector Modal** (`Mark Resolved` / `Flag Investigating`)
+  - **Log Event Modal** (Bootstrap 5 validated form creating live events) & **Inspect JSON Modal** (live JSON snapshot + copy to clipboard)
+- **Audit & Event Ledger (`src/operations-audit.html` + `src/assets/static/js/pages/operations-audit.js`)**:
+  - Multi-facet filtering (search query, cluster, event type, status), multi-column sorting, client-side pagination, summary counters, CSV export, and modal creation/inspection.
 
-### Using a ready-made built (recommended)
+---
 
-Download the latest release from the [releases page](https://github.com/zuramai/mazer/releases "releases page").
-Open the index HTML file and explore the source code.
+## Project Structure (Key Modified & Added Files)
 
-### Building yourself
-
-1. Clone the repository 
-```sh
-git clone https://github.com/zuramai/mazer
+```text
+mazer/
+├── .github/workflows/deploy-pages.yml      # GitHub Pages CI/CD build & deploy workflow
+├── .npmrc                                  # Enables legacy-peer-deps for Vite 5 + static-copy
+├── package.json                            # Cross-platform prettify script fix
+├── vite.config.js                          # Configured publicDir -> ./public & app title
+├── public/
+│   └── data.json                           # External JSON dataset for all dashboard modules
+└── src/
+    ├── index.html                          # Customized Operations Overview page
+    ├── operations-audit.html               # New Audit & Event Ledger page
+    ├── account-profile.html                # Operator profile bound to data.json
+    ├── sidebar-items.json                  # Updated navigation structure
+    ├── layouts/
+    │   ├── master.html                     # Sticky top operations navbar, search, cluster switcher, toast
+    │   └── sidebar.html                    # Custom PulseOps brand lockup
+    ├── partials/
+    │   └── footer.html                     # Updated footer attribution
+    └── assets/
+        ├── scss/
+        │   ├── _variables.scss             # Custom SaaS light-mode color tokens
+        │   ├── _mazer.scss                 # Imports _pulseops.scss
+        │   ├── components/_pulseops.scss   # Custom PulseOps styles & components
+        │   └── themes/dark/
+        │       ├── _variables-dark.scss    # Slate dark-mode palette overrides
+        │       └── _mazer-dark.scss        # Dark-mode component & chart tooltip overrides
+        └── static/
+            ├── images/logo/                # Custom SVG logo & favicon
+            └── js/
+                ├── services/dashboardApi.js # ES6 mock REST API + localStorage persistence + CSV
+                ├── components/topbar.js    # Shared topbar alerts, search, cluster & operator state
+                └── pages/
+                    ├── dashboard.js        # Operations Overview charts, KPIs, and modals
+                    └── operations-audit.js # Audit ledger filtering, sorting, and pagination
 ```
 
-2. Install dependencies
+---
+
+## Local Setup & Build
+
+### Prerequisites
+- **Node.js** 18+ or 22 LTS (recommended)
+- **npm** 9+ (or Yarn)
+
+### Installation
+Mazer's upstream `summernote@0.8.20` dependency contains a `prepare` script invoking `husky install`, which fails when installing via `npm` without dev Husky binaries. Run:
+
 ```sh
-yarn install
-# OR
-npm install
+npm install --legacy-peer-deps --ignore-scripts
+npm rebuild esbuild
 ```
 
-3. Run it locally
+*(Alternatively, `yarn install` resolves from the upstream `yarn.lock`.)*
+
+### Development Server
 ```sh
 npm run dev
 ```
+Open `http://localhost:5173`.
 
-4. Open `http://localhost:5173` in your browser
-
-### Building with Docker
-
-- Clone the repository `git clone https://github.com/zuramai/mazer`
-- Make sure you have Docker installed and run:
-    - `docker build -t mazer-frontend .`
-    - `docker run -it -d -p 5173:80 --name mazer mazer-frontend`
-    - Open `http://localhost:5173`
-### Using CDN 
-Simple example using CDN from [jsdelivr.net](https://www.jsdelivr.com/).
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Mazer Admin Dashboard</title>
-
-    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
-</head>
-
-<body>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
-    <!-- Start content here -->
-
-    <!-- End content -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
-
-    <!-- Need: Apexcharts -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/apexcharts/apexcharts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/pages/dashboard.js"></script>
-</body>
-
-</html>
+### Production Build & Preview
+```sh
+npm run build
+npm run preview
 ```
+Outputs the static production site into `./dist` (including `dist/data.json` and relative `./assets/...` paths for subpath hosting).
 
-#### CDN Prefix
+---
 
-You can use the url with a prefix like this:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo
-```
+## Fork & GitHub Pages Deployment
 
-A simple example:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css
-```
-
-## Community Mazer-based open sources
-
-- [CodeIgniter 4](https://github.com/irsyadulibad/mazer-codeigniter) by [@irsyadulibad](https://github.com/irsyadulibad)
-- [Laravel Mazer Starter](https://github.com/billalxcode/laravel-mazer-starter) by [@billalxcode](https://github.com/billalxcode)
-- [Nuxt](https://github.com/fzn0x/mazer-nuxt) by [@fzn0x](https://github.com/fzn0x)
-- [React JS Component Library](https://github.com/fachryansyah/react-mazer-ui) by [@fachryansyah](https://github.com/fachryansyah/)
-- [Adonisjs 5](https://github.com/afman42/mazer-adonisjs) by [@afman42](https://github.com/afman42/)
-- [Django](https://github.com/bimbims125/mazer-django) by [@bimbims125](https://github.com/bimbims125/)
-- [Flask](https://github.com/antheiz/mazer-flask) by [@antheiz](https://github.com/antheiz/)
-- [Symfony 6.3 (Mazer 2.1.0)](https://github.com/TheoD02/mazer-symfony-6.3/tree/mazer-2.1.0) by [@theod02](ttps://github.com/TheoD02)
-- [Spring-Thymeleaf](https://github.com/deyhay-enterprise/spring-project-mazer-template) by [@hi-rullah](https://github.com/hi-rullah)
-- [Ruby on Rails](https://github.com/noesya/mazer-rails) by [@noesya](https://github.com/noesya)
-- [Yii2](https://github.com/anovsiradj/yii2-theme-mazer) by [@anovsiradj](https://github.com/anovsiradj)
-- [Next JS](https://github.com/dipras/next-mazer) by [@dipras](https://github.com/dipras)
-- Did you make in another framework or tools? Open up Pull Requests and put yours here! 😃
-
-## Contributing
-
-Please follow [Contributing Guide](./CONTRIBUTING.md) before contributing.
-
-## License
-
-Mazer is under [MIT License](./LICENSE).
-
-## Author
-
-Mazer is created by <a href="https://saugi.me">Saugi</a>.
-
-## Sponsors
-
-![zuramai's sponsors](https://raw.githubusercontent.com/zuramai/static/main/sponsors.svg)
+1. Fork [`zuramai/mazer`](https://github.com/zuramai/mazer) on GitHub.
+2. Point your local repository to your fork and push `main`:
+   ```sh
+   git remote rename origin upstream
+   git remote add origin https://github.com/<your-username>/mazer.git
+   git push -u origin main
+   ```
+3. In your GitHub fork, open **Settings → Pages**, set **Source** to **GitHub Actions**, and re-run/trigger the **Deploy PulseOps (Mazer) to GitHub Pages** workflow if needed.
+4. Your live site will be published at `https://<your-username>.github.io/mazer/`.
