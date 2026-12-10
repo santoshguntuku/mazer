@@ -83,3 +83,81 @@
         }
     }
 }
+
+// PulseOps Dark Mode Refinements
+.pulseops-topbar {
+    background-color: rgba(17, 24, 39, 0.88);
+    border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+.brand-lockup {
+    .brand-wordmark {
+        color: #f8fafc;
+    }
+    .brand-tag {
+        background: rgba(99, 102, 241, 0.22);
+        color: #a5b4fc;
+    }
+}
+
+.kpi-card,
+.pulse-card {
+    border-color: rgba(148, 163, 184, 0.14) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.kpi-value {
+    color: #f8fafc;
+}
+
+.pulse-badge {
+    &.pulse-badge-primary {
+        background: rgba(99, 102, 241, 0.22);
+        color: #a5b4fc;
+    }
+    &.pulse-badge-success {
+        background: rgba(16, 185, 129, 0.2);
+        color: #6ee7b7;
+    }
+    &.pulse-badge-warning {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fcd34d;
+    }
+    &.pulse-badge-danger {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+    }
+    &.pulse-badge-info {
+        background: rgba(14, 165, 233, 0.2);
+        color: #7dd3fc;
+    }
+    &.pulse-badge-secondary {
+        background: rgba(148, 163, 184, 0.18);
+        color: #cbd5e1;
+    }
+}
+
+.api-telemetry-bar {
+    background: rgba(99, 102, 241, 0.08);
+    border-color: rgba(99, 102, 241, 0.28);
+
+    code {
+        background: rgba(99, 102, 241, 0.22);
+        color: #c7d2fe;
+    }
+}
+
+.apexcharts-tooltip {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+
+    .apexcharts-tooltip-title {
+        background: #0f172a !important;
+        border-bottom-color: #334155 !important;
+    }
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}

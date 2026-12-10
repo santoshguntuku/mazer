@@ -1,0 +1,270 @@
+// PulseOps SaaS Console — Custom UI/UX Theme & Components
+
+.brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+
+    img {
+        height: 2rem !important;
+        width: 2rem;
+    }
+
+    .brand-wordmark {
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: $headings-color;
+        line-height: 1;
+    }
+
+    .brand-tag {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.2rem 0.45rem;
+        border-radius: 999px;
+        background: rgba($primary, 0.12);
+        color: $primary;
+    }
+}
+
+.pulseops-topbar {
+    background-color: rgba($card-bg, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    height: auto !important;
+    min-height: 72px;
+    padding: 0.85rem 1.75rem !important;
+
+    @media (max-width: 767.98px) {
+        padding: 0.75rem 1rem !important;
+    }
+}
+
+.topbar-search-wrap {
+    position: relative;
+    min-width: 220px;
+    max-width: 300px;
+
+    .topbar-search-icon {
+        position: absolute;
+        left: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $text-muted;
+        pointer-events: none;
+        font-size: 0.9rem;
+    }
+
+    input {
+        padding-left: 2.3rem;
+        border-radius: 0.65rem;
+        font-size: 0.875rem;
+    }
+}
+
+.cluster-select-pill {
+    border-radius: 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-width: 155px;
+    cursor: pointer;
+}
+
+.kpi-card {
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
+    border-radius: 0.9rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(79, 70, 229, 0.09);
+        border-color: rgba($primary, 0.3) !important;
+    }
+
+    .stats-icon {
+        float: none;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.75rem;
+        flex-shrink: 0;
+
+        i {
+            font-size: 1.35rem;
+        }
+
+        &.indigo {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+        }
+        &.sky {
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+        }
+        &.emerald {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+        &.amber {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+        }
+    }
+}
+
+.kpi-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: $headings-color;
+}
+
+.pulse-card {
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
+    border-radius: 0.9rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.pulse-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+
+    &.pulse-badge-primary {
+        background: rgba(#4f46e5, 0.12);
+        color: #4f46e5;
+    }
+    &.pulse-badge-success {
+        background: rgba(#10b981, 0.13);
+        color: #059669;
+    }
+    &.pulse-badge-warning {
+        background: rgba(#f59e0b, 0.16);
+        color: #b45309;
+    }
+    &.pulse-badge-danger {
+        background: rgba(#ef4444, 0.14);
+        color: #dc2626;
+    }
+    &.pulse-badge-info {
+        background: rgba(#0ea5e9, 0.14);
+        color: #0284c7;
+    }
+    &.pulse-badge-secondary {
+        background: rgba(#64748b, 0.14);
+        color: #475569;
+    }
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+
+    &.online {
+        background-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+        animation: pulseGlow 2.2s infinite;
+    }
+    &.degraded {
+        background-color: #f59e0b;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+    }
+    &.incident {
+        background-color: #ef4444;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.08);
+    }
+}
+
+.api-telemetry-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    border-radius: 0.75rem;
+    background: rgba($primary, 0.05);
+    border: 1px dashed rgba($primary, 0.25);
+    font-size: 0.82rem;
+
+    code {
+        font-size: 0.78rem;
+        padding: 0.15rem 0.4rem;
+        border-radius: 0.35rem;
+        background: rgba($primary, 0.1);
+        color: $primary;
+    }
+}
+
+.table-clickable tbody tr {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.cluster-row {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+
+    &:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    &:first-child {
+        padding-top: 0;
+    }
+}
+
+.region-spark-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+
+    &:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+}
+
+.skeleton-shimmer {
+    display: inline-block;
+    height: 1rem;
+    width: 100%;
+    border-radius: 0.4rem;
+    background: linear-gradient(90deg, rgba(148, 163, 184, 0.14) 25%, rgba(148, 163, 184, 0.28) 50%, rgba(148, 163, 184, 0.14) 75%);
+    background-size: 200% 100%;
+    animation: pulseSkeleton 1.3s infinite linear;
+}
+
+@keyframes pulseSkeleton {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.json-viewer-pre {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 0.65rem;
+    font-size: 0.8rem;
+    max-height: 380px;
+    overflow: auto;
+    margin-bottom: 0;
+}

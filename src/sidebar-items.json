@@ -1,12 +1,23 @@
 [
   {
-    "name": "Menu",
+    "name": "PulseOps Console",
     "isTitle": true
   },
   {
-    "name": "Dashboard",
+    "name": "Operations Overview",
+    "key": "index",
     "url": "index.html",
-    "icon": "grid-fill"
+    "icon": "speedometer2"
+  },
+  {
+    "name": "Audit & Event Ledger",
+    "key": "operations-audit",
+    "url": "operations-audit.html",
+    "icon": "journal-code"
+  },
+  {
+    "name": "UI Reference",
+    "isTitle": true
   },
   {
     "name": "Components",
@@ -451,25 +462,19 @@
     ]
   },
   {
-    "name": "Raise Support",
+    "name": "Resources",
     "isTitle": true
   },
   {
-    "name": "Documentation",
-    "key": "error",
+    "name": "Mazer Docs",
+    "key": "docs",
     "icon": "life-preserver",
     "url": "https://zuramai.github.io/mazer/docs"
   },
   {
-    "name": "Contribute",
-    "key": "error",
-    "url": "https://github.com/zuramai/mazer/blob/main/CONTRIBUTING.md",
-    "icon": "puzzle"
-  },
-  {
-    "name": "Donate",
-    "key": "error",
-    "url": "https://github.com/sponsors/zuramai",
-    "icon": "cash"
+    "name": "Upstream Mazer Repo",
+    "key": "repo",
+    "url": "https://github.com/zuramai/mazer",
+    "icon": "github"
   }
 ]

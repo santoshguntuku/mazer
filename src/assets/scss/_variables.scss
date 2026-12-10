@@ -16,47 +16,47 @@ $dark-mode: false !default;
 @import "~bootstrap/scss/functions";
 
 $theme-colors-light: (
-  'primary': #ebf3ff,
-  'secondary': #E6EAEE,
-  'success': #D2FFE8 ,
-  'danger': #FFDEDE,
-  'warning': #fffdd8,
-  'info': #e6fdff,
-  'dark': #e3e3e3
+  'primary': #eef2ff,
+  'secondary': #f1f5f9,
+  'success': #d1fae5,
+  'danger': #fee2e2,
+  'warning': #fef3c7,
+  'info': #e0f2fe,
+  'dark': #e2e8f0
 ) !default;
 
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: #4f46e5
     ),
     secondary: (
-        text-color: #383d41,
-        background-color: #ebeef3
+        text-color: #334155,
+        background-color: #e2e8f0
     ),
     success: (
         text-color: #fff,
-        background-color: #28ab55
+        background-color: #10b981
     ),
     warning: (
-        text-color: #3f3a26,
-        background-color: #eaca4a,
+        text-color: #451a03,
+        background-color: #f59e0b,
     ),
     danger: (
         text-color: #fff,
-        background-color: #f3616d,
+        background-color: #ef4444,
     ),
     dark: (
         text-color: #fff,
-        background-color: #454546,
+        background-color: #1e293b,
     ),
     light: (
-        text-color: #818182,
-        background-color: #f9f9f9,
+        text-color: #475569,
+        background-color: #f8fafc,
     ),
     info: (
         text-color: #fff,
-        background-color: #56b6f7,
+        background-color: #0ea5e9,
     ),
 ) !default;
 
@@ -95,8 +95,8 @@ $btn-colors: (
 //
 // Settings for the `<body>` element.
 
-$body-bg: #f2f7ff !default;
-$body-color: #607080 !default;
+$body-bg: #f4f7fc !default;
+$body-color: #475569 !default;
 $body-text-align: null !default;
 
 // Bootstrap Variables
@@ -128,16 +128,16 @@ $grays: (
 ) !default;
 // fusv-enable
 
-$blue:    #435ebe !default;
-$indigo:  #6610f2 !default;
-$purple:  #6f42c1 !default;
-$pink:    #d63384 !default;
-$red:     #dc3545 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #ffc107 !default;
-$green:   #198754 !default;
-$teal:    #20c997 !default;
-$cyan:    #0dcaf0 !default;
+$blue:    #4f46e5 !default;
+$indigo:  #6366f1 !default;
+$purple:  #7c3aed !default;
+$pink:    #ec4899 !default;
+$red:     #ef4444 !default;
+$orange:  #f97316 !default;
+$yellow:  #f59e0b !default;
+$green:   #10b981 !default;
+$teal:    #14b8a6 !default;
+$cyan:    #0ea5e9 !default;
 
 // scss-docs-start colors-map
 $colors: (
@@ -169,10 +169,10 @@ $dark:          $body-bg;
 
 // Mazer Variables
 
-$sidebar-bg: #fff !default;
-$sidebar-link-color: #25396f !default;
-$sidebar-link-hover-bg:         rgb(240, 241, 245) !default;
-$sidebar-link-hover-color:      #25396f !default;
+$sidebar-bg: #ffffff !default;
+$sidebar-link-color: #334155 !default;
+$sidebar-link-hover-bg:         #eef2ff !default;
+$sidebar-link-hover-color:      #4f46e5 !default;
 $sidebar-submenu-color:         $sidebar-link-color !default;
 $sidebar-submenu-hover-color:   $primary !default;
 
@@ -643,7 +643,7 @@ $headings-font-family:        null !default;
 $headings-font-style:         null !default;
 $headings-font-weight:        700 !default;
 $headings-line-height:        1.2 !default;
-$headings-color:              #25396f !default;
+$headings-color:              #0f172a !default;
 
 // scss-docs-start display-headings
 $display-font-sizes: (
@@ -668,7 +668,7 @@ $small-font-size:             .875em !default;
 
 $sub-sup-font-size:           .75em !default;
 
-$text-muted:                  #7c8db5 !default;
+$text-muted:                  #64748b !default;
 
 $initialism-font-size:        $small-font-size !default;
 

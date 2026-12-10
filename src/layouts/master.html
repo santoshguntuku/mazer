@@ -19,25 +19,138 @@
         <div id="sidebar">
             {% include "src/layouts/sidebar.html" %}
         </div>
-        <div id="main">
-            <header class="mb-3">
-                <a href="#" class="burger-btn d-block d-xl-none">
-                    <i class="bi bi-justify fs-3"></i>
-                </a>
+        <div id="main" class="layout-navbar navbar-fixed">
+            <header>
+                <nav class="navbar navbar-expand navbar-light navbar-top pulseops-topbar">
+                    <div class="container-fluid px-0">
+                        <div class="d-flex align-items-center gap-3">
+                            <a href="#" class="burger-btn d-block" aria-label="Toggle navigation sidebar">
+                                <i class="bi bi-justify fs-3"></i>
+                            </a>
+                            <div class="topbar-search-wrap d-none d-md-block">
+                                <i class="bi bi-search topbar-search-icon"></i>
+                                <input type="search" id="global-search-input" class="form-control form-control-sm"
+                                    placeholder="Search tenants, services, IDs..." aria-label="Global dashboard search">
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2 gap-md-3 ms-auto">
+                            <div class="d-none d-sm-flex align-items-center gap-2">
+                                <label for="cluster-selector" class="visually-hidden">Cluster</label>
+                                <select id="cluster-selector" class="form-select form-select-sm cluster-select-pill"
+                                    aria-label="Select cluster environment">
+                                    <option value="all">All Clusters</option>
+                                    <option value="us-east">US-East Prod</option>
+                                    <option value="eu-west">EU-West Prod</option>
+                                    <option value="staging">Staging EU-1</option>
+                                </select>
+                            </div>
+
+                            <ul class="navbar-nav align-items-center mb-0">
+                                <li class="nav-item dropdown me-1 me-md-2">
+                                    <a class="nav-link active dropdown-toggle text-gray-600 position-relative" href="#"
+                                        data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"
+                                        aria-label="Notifications">
+                                        <i class="bi bi-bell bi-sub fs-5"></i>
+                                        <span id="topbar-unread-count"
+                                            class="badge badge-notification bg-danger rounded-pill"
+                                            style="right: 0; top: 2px; font-size: 0.65rem;">0</span>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end notification-dropdown shadow-lg"
+                                        style="min-width: 21rem;">
+                                        <li class="dropdown-header d-flex justify-content-between align-items-center">
+                                            <h6 class="mb-0">Live Alerts</h6>
+                                            <button type="button" id="mark-notifications-read"
+                                                class="btn btn-link btn-sm p-0 text-decoration-none">Mark read</button>
+                                        </li>
+                                        <li>
+                                            <hr class="dropdown-divider my-1">
+                                        </li>
+                                        <div id="topbar-notifications-list">
+                                            <li class="dropdown-item text-muted small py-3 text-center">Loading alerts...</li>
+                                        </div>
+                                        <li>
+                                            <hr class="dropdown-divider my-1">
+                                        </li>
+                                        <li>
+                                            <p class="text-center py-2 mb-0 small">
+                                                <a href="operations-audit.html">Open Audit & Event Ledger</a>
+                                            </p>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+
+                            <div class="dropdown">
+                                <a href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="user-menu d-flex align-items-center">
+                                        <div class="user-name text-end me-2 me-md-3 d-none d-sm-block">
+                                            <h6 class="mb-0 font-bold" id="topbar-operator-name">Aarav Mehta</h6>
+                                            <p class="mb-0 text-xs text-muted" id="topbar-operator-role">SRE Lead</p>
+                                        </div>
+                                        <div class="user-img d-flex align-items-center">
+                                            <div class="avatar avatar-md">
+                                                <img id="topbar-operator-avatar" src="assets/static/images/faces/1.jpg"
+                                                    alt="Operator avatar">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-lg" style="min-width: 13rem;">
+                                    <li>
+                                        <h6 class="dropdown-header" id="topbar-operator-workspace">PulseOps Production</h6>
+                                    </li>
+                                    <li><a class="dropdown-item" href="index.html"><i
+                                                class="icon-mid bi bi-speedometer2 me-2"></i> Operations Overview</a></li>
+                                    <li><a class="dropdown-item" href="operations-audit.html"><i
+                                                class="icon-mid bi bi-journal-code me-2"></i> Audit &amp; Event Ledger</a></li>
+                                    <li><a class="dropdown-item" href="account-profile.html"><i
+                                                class="icon-mid bi bi-person me-2"></i> Operator Profile</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li>
+                                        <button type="button" id="topbar-reset-demo-btn"
+                                            class="dropdown-item text-warning">
+                                            <i class="icon-mid bi bi-arrow-counterclockwise me-2"></i> Reset Demo Data
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
             </header>
-            {% block content %}{% endblock %}
+
+            <div id="main-content">
+                {% block content %}{% endblock %}
+            </div>
             {% include '../partials/footer.html' %}
         </div>
     </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+        <div id="pulseops-toast" class="toast align-items-center border-0" role="alert" aria-live="assertive"
+            aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="pulseops-toast-body">Updated successfully.</div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
     <script src="assets/static/js/components/dark.js"></script>
     <script src="assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-    
+
     {% if isDev %}
     <script src="assets/js/app.js" type="module"></script>
     {% else %}
     <script src="assets/compiled/js/app.js"></script>
     {% endif %}
 
+    <script src="assets/static/js/services/dashboardApi.js"></script>
+    <script src="assets/static/js/components/topbar.js"></script>
     {% block js %}{% endblock %}
 </body>
 

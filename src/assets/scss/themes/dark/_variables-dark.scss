@@ -15,35 +15,35 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: #4f46e5
     ),
     secondary: (
-        text-color: #383d41,
-        background-color: #ebeef3
+        text-color: #e2e8f0,
+        background-color: #334155
     ),
     success: (
         text-color: #fff,
-        background-color: #198754
+        background-color: #10b981
     ),
     warning: (
-        text-color: #3f3a26,
-        background-color: #eaca4a,
+        text-color: #451a03,
+        background-color: #f59e0b,
     ),
     danger: (
         text-color: #fff,
-        background-color: #f3616d,
+        background-color: #ef4444,
     ),
     dark: (
         text-color: #fff,
-        background-color: #454546,
+        background-color: #1e293b,
     ),
     light: (
         text-color: $body-color,
-        background-color: #f9f9f9,
+        background-color: #1e293b,
     ),
     info: (
         text-color: #fff,
-        background-color: #56b6f7,
+        background-color: #0ea5e9,
     ),
 );
 
@@ -110,23 +110,23 @@ $accordion-button-active-icon-dark:  url("data:image/svg+xml,<svg xmlns='http://
 // scss-docs-end sass-dark-mode-vars
 
 
-$sidebar-bg:                #1e1e2d;
-$sidebar-link-color:        #9899ac;
-$sidebar-link-hover-bg:         #282839;
-$sidebar-link-hover-color:      #fff;
-$sidebar-submenu-color:         $sidebar-link-color;
-$sidebar-submenu-hover-color:   $white;
+$sidebar-bg:                #111827;
+$sidebar-link-color:        #94a3b8;
+$sidebar-link-hover-bg:     #1e293b;
+$sidebar-link-hover-color:  #ffffff;
+$sidebar-submenu-color:     $sidebar-link-color;
+$sidebar-submenu-hover-color: $white;
 
-$card-box-shadow:                   -8px 12px 18px 0 rgba(25,42,70,.13);
+$card-box-shadow:           0 10px 24px -8px rgba(0, 0, 0, .45);
 
 // Body
-$body-bg:                   #151521;
-$body-color:                #c2c2d9;
+$body-bg:                   #0b1120;
+$body-color:                #cbd5e1;
 
 // Pages
-$page-auth-bg:          #151521;
-$page-auth-right-bg:    linear-gradient(90deg, #151521, #151521) !default;
-$page-error-bg:         $body-bg;
+$page-auth-bg:              #0b1120;
+$page-auth-right-bg:        linear-gradient(135deg, #0f172a, #1e1b4b) !default;
+$page-error-bg:             $body-bg;
 
 
 $link-color:                              $primary;
@@ -167,17 +167,17 @@ $btn-link-disabled-color:     $gray-600;
 $divider-bg:    $gray-800;
 $divider-text-bg: $body-bg;
 
-$input-bg:                              #1b1b29;
+$input-bg:                              #1e293b;
 $input-btn-focus-color                  : $primary;
-$input-disabled-bg:                     #40404d;
+$input-disabled-bg:                     #334155;
 $input-disabled-border-color:           null !default;
-$input-placeholder-color:               $gray-500;
+$input-placeholder-color:               #64748b;
 $input-plaintext-color:                 $body-color;
-$input-color:                           $body-color;
-$input-border-color:                    #35354f;
+$input-color:                           #e2e8f0;
+$input-border-color:                    #334155;
 
-$input-focus-bg:                        $input-bg ;
-$input-focus-border-color:              #4b4b68;
+$input-focus-bg:                        #1e293b;
+$input-focus-border-color:              #6366f1;
 $input-focus-color:                     $input-color;
 
 $input-group-addon-color:               #526e8a ;
@@ -205,14 +205,14 @@ $nav-tabs-link-active-bg:           rgba(44, 44, 58, 0.85);
 $nav-tabs-link-active-border-color: $gray-300 $gray-300 $nav-tabs-link-active-bg;
 
 
-$dropdown-color:                    #92929F;
-$dropdown-bg:                       #2d2d40;
-$dropdown-border-color:             rgba($black, .15);
-$dropdown-divider-bg:               rgb(189, 199, 209);
-$dropdown-box-shadow:               1px 4px 15px #f4f5f9;
+$dropdown-color:                    #e2e8f0;
+$dropdown-bg:                       #1e293b;
+$dropdown-border-color:             rgba(148, 163, 184, .18);
+$dropdown-divider-bg:               rgba(148, 163, 184, .16);
+$dropdown-box-shadow:               0 12px 28px rgba(0, 0, 0, .45);
 $dropdown-link-color:               $dropdown-color;
-$dropdown-link-hover-color:         shade-color($dropdown-link-color, 10%);
-$dropdown-link-hover-bg:            tint-color($dropdown-bg, 7%);
+$dropdown-link-hover-color:         #ffffff;
+$dropdown-link-hover-bg:            rgba(99, 102, 241, .18);
 $dropdown-link-disabled-color:      $gray-600;
 $dropdown-header-color:             $gray-600;
 $dropdown-dark-color:               $gray-300;
@@ -238,9 +238,9 @@ $pagination-active-color:           $component-active-color !default;
 $pagination-active-bg:              #3699FF !default;
 $pagination-active-border-color:    #3699FF !default;
 
-$card-border-color:                 rgba($black, .125);
-$card-bg:                           #1e1e2d;
-$card-cap-bg:                       #1e1e2d;
+$card-border-color:                 rgba(148, 163, 184, .14);
+$card-bg:                           #111827;
+$card-cap-bg:                       #111827;
 
 $accordion-color:                         $body-color;
 $accordion-bg:                            transparent;
