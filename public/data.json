@@ -1,0 +1,588 @@
+{
+  "meta": {
+    "appName": "PulseOps Console",
+    "version": "2.4.0",
+    "environment": "Multi-Region SaaS Cloud",
+    "dataSource": "./data.json",
+    "lastSynced": "2026-12-11T03:15:00+05:30"
+  },
+  "operator": {
+    "name": "Aarav Mehta",
+    "handle": "@aarav.sre",
+    "role": "Principal SRE Lead",
+    "email": "aarav.mehta@pulseops.io",
+    "workspace": "PulseOps Cloud Prod",
+    "avatar": "assets/static/images/faces/1.jpg",
+    "onCallCluster": "US-East Prod"
+  },
+  "notifications": [
+    {
+      "id": "NTF-104",
+      "title": "Latency spike mitigated",
+      "subtitle": "Webhook Relay auto-scaled to 14 pods in EU-West",
+      "timeAgo": "4m ago",
+      "cluster": "eu-west",
+      "severity": "warning",
+      "icon": "bi-activity",
+      "unread": true
+    },
+    {
+      "id": "NTF-103",
+      "title": "Enterprise renewal posted",
+      "subtitle": "Northwind BioLabs renewed annual plan ($18,400)",
+      "timeAgo": "22m ago",
+      "cluster": "us-east",
+      "severity": "success",
+      "icon": "bi-credit-card-2-front",
+      "unread": true
+    },
+    {
+      "id": "NTF-102",
+      "title": "Canary rollout v4.12.3",
+      "subtitle": "Auth Gateway 100% traffic shifted in US-East",
+      "timeAgo": "1h ago",
+      "cluster": "us-east",
+      "severity": "primary",
+      "icon": "bi-rocket-takeoff",
+      "unread": true
+    },
+    {
+      "id": "NTF-101",
+      "title": "Staging schema check passed",
+      "subtitle": "Zero regressions across 48 integration suites",
+      "timeAgo": "3h ago",
+      "cluster": "staging",
+      "severity": "info",
+      "icon": "bi-shield-check",
+      "unread": false
+    }
+  ],
+  "clusters": [
+    {
+      "id": "us-east",
+      "name": "US-East Prod",
+      "region": "Virginia (us-east-1)",
+      "status": "Healthy",
+      "uptime": "99.98%",
+      "latencyMs": 34,
+      "cpuPercent": 58,
+      "memoryPercent": 64,
+      "activeNodes": 24,
+      "scaleFactor": 0.48
+    },
+    {
+      "id": "eu-west",
+      "name": "EU-West Prod",
+      "region": "Frankfurt (eu-central-1)",
+      "status": "Degraded",
+      "uptime": "99.91%",
+      "latencyMs": 62,
+      "cpuPercent": 79,
+      "memoryPercent": 73,
+      "activeNodes": 18,
+      "scaleFactor": 0.36
+    },
+    {
+      "id": "staging",
+      "name": "Staging EU-1",
+      "region": "Dublin (eu-west-1)",
+      "status": "Healthy",
+      "uptime": "99.95%",
+      "latencyMs": 41,
+      "cpuPercent": 42,
+      "memoryPercent": 49,
+      "activeNodes": 8,
+      "scaleFactor": 0.16
+    }
+  ],
+  "kpisByCluster": {
+    "all": [
+      {
+        "key": "mrr",
+        "label": "Monthly Recurring Rev",
+        "value": "$147,420",
+        "delta": "+14.2%",
+        "deltaPositive": true,
+        "subtitle": "vs $129.1k last month",
+        "icon": "bi-currency-dollar",
+        "accent": "indigo"
+      },
+      {
+        "key": "tenants",
+        "label": "Active Workspaces",
+        "value": "1,482",
+        "delta": "+68",
+        "deltaPositive": true,
+        "subtitle": "94.6% 30-day retention",
+        "icon": "bi-buildings",
+        "accent": "sky"
+      },
+      {
+        "key": "throughput",
+        "label": "API Requests / min",
+        "value": "48,920",
+        "delta": "+9.8%",
+        "deltaPositive": true,
+        "subtitle": "Peak 61.4k rpm today",
+        "icon": "bi-lightning-charge",
+        "accent": "emerald"
+      },
+      {
+        "key": "latency",
+        "label": "P95 API Latency",
+        "value": "44 ms",
+        "delta": "-6 ms",
+        "deltaPositive": true,
+        "subtitle": "SLA target <= 75 ms",
+        "icon": "bi-speedometer2",
+        "accent": "amber"
+      }
+    ],
+    "us-east": [
+      {
+        "key": "mrr",
+        "label": "Monthly Recurring Rev",
+        "value": "$74,800",
+        "delta": "+16.4%",
+        "deltaPositive": true,
+        "subtitle": "Primary North America billing",
+        "icon": "bi-currency-dollar",
+        "accent": "indigo"
+      },
+      {
+        "key": "tenants",
+        "label": "Active Workspaces",
+        "value": "742",
+        "delta": "+38",
+        "deltaPositive": true,
+        "subtitle": "96.1% 30-day retention",
+        "icon": "bi-buildings",
+        "accent": "sky"
+      },
+      {
+        "key": "throughput",
+        "label": "API Requests / min",
+        "value": "24,610",
+        "delta": "+11.2%",
+        "deltaPositive": true,
+        "subtitle": "24 healthy worker nodes",
+        "icon": "bi-lightning-charge",
+        "accent": "emerald"
+      },
+      {
+        "key": "latency",
+        "label": "P95 API Latency",
+        "value": "34 ms",
+        "delta": "-4 ms",
+        "deltaPositive": true,
+        "subtitle": "99.98% 30d availability",
+        "icon": "bi-speedometer2",
+        "accent": "amber"
+      }
+    ],
+    "eu-west": [
+      {
+        "key": "mrr",
+        "label": "Monthly Recurring Rev",
+        "value": "$56,120",
+        "delta": "+11.8%",
+        "deltaPositive": true,
+        "subtitle": "GDPR Frankfurt cluster",
+        "icon": "bi-currency-dollar",
+        "accent": "indigo"
+      },
+      {
+        "key": "tenants",
+        "label": "Active Workspaces",
+        "value": "548",
+        "delta": "+21",
+        "deltaPositive": true,
+        "subtitle": "93.8% 30-day retention",
+        "icon": "bi-buildings",
+        "accent": "sky"
+      },
+      {
+        "key": "throughput",
+        "label": "API Requests / min",
+        "value": "17,940",
+        "delta": "+7.4%",
+        "deltaPositive": true,
+        "subtitle": "18 worker nodes (autoscaling)",
+        "icon": "bi-lightning-charge",
+        "accent": "emerald"
+      },
+      {
+        "key": "latency",
+        "label": "P95 API Latency",
+        "value": "62 ms",
+        "delta": "+14 ms",
+        "deltaPositive": false,
+        "subtitle": "Webhook queue elevated",
+        "icon": "bi-speedometer2",
+        "accent": "amber"
+      }
+    ],
+    "staging": [
+      {
+        "key": "mrr",
+        "label": "Simulated Billing",
+        "value": "$16,500",
+        "delta": "Sandbox",
+        "deltaPositive": true,
+        "subtitle": "Stripe test ledger active",
+        "icon": "bi-currency-dollar",
+        "accent": "indigo"
+      },
+      {
+        "key": "tenants",
+        "label": "Test Workspaces",
+        "value": "192",
+        "delta": "+9",
+        "deltaPositive": true,
+        "subtitle": "QA & canary tenants",
+        "icon": "bi-buildings",
+        "accent": "sky"
+      },
+      {
+        "key": "throughput",
+        "label": "Load Test Req / min",
+        "value": "6,370",
+        "delta": "+4.1%",
+        "deltaPositive": true,
+        "subtitle": "8 staging nodes online",
+        "icon": "bi-lightning-charge",
+        "accent": "emerald"
+      },
+      {
+        "key": "latency",
+        "label": "P95 API Latency",
+        "value": "41 ms",
+        "delta": "-2 ms",
+        "deltaPositive": true,
+        "subtitle": "99.95% release gate",
+        "icon": "bi-speedometer2",
+        "accent": "amber"
+      }
+    ]
+  },
+  "revenueSeries": {
+    "12m": {
+      "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "revenue": [84, 91, 95, 102, 108, 114, 119, 125, 131, 136, 141, 147],
+      "apiVolume": [24, 27, 29, 31, 34, 36, 39, 41, 43, 45, 47, 49]
+    },
+    "6m": {
+      "labels": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "revenue": [119, 125, 131, 136, 141, 147],
+      "apiVolume": [39, 41, 43, 45, 47, 49]
+    }
+  },
+  "regionalTraffic": [
+    {
+      "name": "North America",
+      "requests": "21.4M",
+      "delta": "+12.4%",
+      "color": "#4f46e5",
+      "dotClass": "text-primary",
+      "series": [310, 420, 390, 480, 510, 560, 540, 620, 680, 660, 720, 790]
+    },
+    {
+      "name": "Europe",
+      "requests": "14.8M",
+      "delta": "+9.1%",
+      "color": "#10b981",
+      "dotClass": "text-success",
+      "series": [220, 260, 290, 310, 305, 340, 380, 410, 405, 450, 470, 510]
+    },
+    {
+      "name": "India & SEA",
+      "requests": "8.9M",
+      "delta": "+18.6%",
+      "color": "#f59e0b",
+      "dotClass": "text-warning",
+      "series": [140, 170, 190, 220, 245, 280, 310, 340, 370, 395, 430, 485]
+    },
+    {
+      "name": "APAC East",
+      "requests": "3.8M",
+      "delta": "+5.7%",
+      "color": "#0ea5e9",
+      "dotClass": "text-info",
+      "series": [90, 105, 112, 124, 118, 132, 145, 151, 149, 162, 170, 184]
+    }
+  ],
+  "planDistribution": {
+    "labels": ["Enterprise", "Growth", "Starter"],
+    "series": [54, 31, 15],
+    "mrrShare": ["$79.6k", "$45.7k", "$22.1k"]
+  },
+  "teamActivity": [
+    {
+      "name": "Priya Nair",
+      "role": "Platform Ops",
+      "avatar": "assets/static/images/faces/5.jpg",
+      "message": "Autoscale threshold raised to 75% on EU-West webhook workers.",
+      "timeAgo": "8m ago"
+    },
+    {
+      "name": "Liam Carter",
+      "role": "Billing Infra",
+      "avatar": "assets/static/images/faces/2.jpg",
+      "message": "Verified Q4 invoice webhook idempotency keys across 1.4k tenants.",
+      "timeAgo": "35m ago"
+    },
+    {
+      "name": "Singh Eknoor",
+      "role": "Security Eng",
+      "avatar": "assets/static/images/faces/8.jpg",
+      "message": "Rotated edge TLS certificates 18 days ahead of expiry.",
+      "timeAgo": "2h ago"
+    },
+    {
+      "name": "Rani Jhadav",
+      "role": "Data Eng",
+      "avatar": "assets/static/images/faces/3.jpg",
+      "message": "ClickHouse rollup lag reduced from 4.2s to 650ms.",
+      "timeAgo": "4h ago"
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-4108",
+      "timestamp": "2026-12-11T03:08:00+05:30",
+      "tenant": "Northwind BioLabs",
+      "tier": "Enterprise",
+      "service": "Billing Engine",
+      "cluster": "us-east",
+      "type": "Subscription",
+      "amountUsd": 18400,
+      "latencyMs": 28,
+      "status": "Completed",
+      "owner": "Liam Carter",
+      "ownerAvatar": "assets/static/images/faces/2.jpg",
+      "summary": "Annual enterprise seat expansion (+120 seats) settled cleanly.",
+      "payload": {
+        "invoiceId": "INV-2026-8841",
+        "seats": 320,
+        "region": "us-east-1",
+        "paymentMethod": "ACH Direct"
+      }
+    },
+    {
+      "id": "EVT-4107",
+      "timestamp": "2026-12-11T02:54:00+05:30",
+      "tenant": "FinGrid Europe",
+      "tier": "Enterprise",
+      "service": "Webhook Relay",
+      "cluster": "eu-west",
+      "type": "Incident",
+      "amountUsd": 0,
+      "latencyMs": 148,
+      "status": "Investigating",
+      "owner": "Priya Nair",
+      "ownerAvatar": "assets/static/images/faces/5.jpg",
+      "summary": "Outbound retry queue elevated after downstream partner 502 burst.",
+      "payload": {
+        "queueDepth": 1840,
+        "autoscaledPods": 14,
+        "retryPolicy": "exponential-backoff",
+        "incidentRef": "INC-904"
+      }
+    },
+    {
+      "id": "EVT-4106",
+      "timestamp": "2026-12-11T02:20:00+05:30",
+      "tenant": "PulseOps Core",
+      "tier": "Internal",
+      "service": "Auth Gateway",
+      "cluster": "us-east",
+      "type": "Deployment",
+      "amountUsd": 0,
+      "latencyMs": 19,
+      "status": "Healthy",
+      "owner": "Aarav Mehta",
+      "ownerAvatar": "assets/static/images/faces/1.jpg",
+      "summary": "Rolled out JWT key rotation v4.12.3 with zero dropped sessions.",
+      "payload": {
+        "release": "v4.12.3",
+        "commit": "8a4f21d",
+        "rolloutStrategy": "canary-100"
+      }
+    },
+    {
+      "id": "EVT-4105",
+      "timestamp": "2026-12-11T01:45:00+05:30",
+      "tenant": "KiteCommerce IN",
+      "tier": "Growth",
+      "service": "Inference API",
+      "cluster": "us-east",
+      "type": "Quota Alert",
+      "amountUsd": 2950,
+      "latencyMs": 51,
+      "status": "Resolved",
+      "owner": "Rani Jhadav",
+      "ownerAvatar": "assets/static/images/faces/3.jpg",
+      "summary": "Burst rate limit increased from 5k to 10k rpm following plan upgrade.",
+      "payload": {
+        "previousLimitRpm": 5000,
+        "newLimitRpm": 10000,
+        "autoUpgrade": true
+      }
+    },
+    {
+      "id": "EVT-4104",
+      "timestamp": "2026-12-11T00:50:00+05:30",
+      "tenant": "Nordic Freight",
+      "tier": "Enterprise",
+      "service": "Analytics Pipeline",
+      "cluster": "eu-west",
+      "type": "Subscription",
+      "amountUsd": 9600,
+      "latencyMs": 39,
+      "status": "Completed",
+      "owner": "Liam Carter",
+      "ownerAvatar": "assets/static/images/faces/2.jpg",
+      "summary": "Activated dedicated EU telemetry retention add-on (365 days).",
+      "payload": {
+        "addon": "retention-365d",
+        "storageGb": 4200,
+        "region": "eu-central-1"
+      }
+    },
+    {
+      "id": "EVT-4103",
+      "timestamp": "2026-12-10T23:30:00+05:30",
+      "tenant": "PulseOps Core",
+      "tier": "Internal",
+      "service": "Edge Proxy",
+      "cluster": "eu-west",
+      "type": "Security Audit",
+      "amountUsd": 0,
+      "latencyMs": 24,
+      "status": "Healthy",
+      "owner": "Singh Eknoor",
+      "ownerAvatar": "assets/static/images/faces/8.jpg",
+      "summary": "Automated mTLS certificate rotation validated across all 18 ingress nodes.",
+      "payload": {
+        "cipherSuite": "TLS_AES_256_GCM_SHA384",
+        "validDays": 90,
+        "nodesVerified": 18
+      }
+    },
+    {
+      "id": "EVT-4102",
+      "timestamp": "2026-12-10T22:12:00+05:30",
+      "tenant": "Astra Robotics",
+      "tier": "Growth",
+      "service": "Inference API",
+      "cluster": "staging",
+      "type": "Deployment",
+      "amountUsd": 0,
+      "latencyMs": 43,
+      "status": "Healthy",
+      "owner": "Aarav Mehta",
+      "ownerAvatar": "assets/static/images/faces/1.jpg",
+      "summary": "Staging load test verified 6,400 rpm sustained throughput under chaos faults.",
+      "payload": {
+        "suite": "chaos-latency-v2",
+        "errorRate": "0.01%",
+        "p99Ms": 71
+      }
+    },
+    {
+      "id": "EVT-4101",
+      "timestamp": "2026-12-10T20:40:00+05:30",
+      "tenant": "Helios Health",
+      "tier": "Enterprise",
+      "service": "Auth Gateway",
+      "cluster": "us-east",
+      "type": "Subscription",
+      "amountUsd": 14200,
+      "latencyMs": 31,
+      "status": "Completed",
+      "owner": "Liam Carter",
+      "ownerAvatar": "assets/static/images/faces/2.jpg",
+      "summary": "Quarterly enterprise SAML SSO & audit export invoice cleared.",
+      "payload": {
+        "invoiceId": "INV-2026-8819",
+        "ssoProvider": "Okta SAML 2.0"
+      }
+    },
+    {
+      "id": "EVT-4100",
+      "timestamp": "2026-12-10T18:15:00+05:30",
+      "tenant": "Veloce Mobility",
+      "tier": "Starter",
+      "service": "Webhook Relay",
+      "cluster": "staging",
+      "type": "Incident",
+      "amountUsd": 0,
+      "latencyMs": 92,
+      "status": "Resolved",
+      "owner": "Priya Nair",
+      "ownerAvatar": "assets/static/images/faces/5.jpg",
+      "summary": "Staging dead-letter replay completed after webhook secret resync.",
+      "payload": {
+        "replayedEvents": 312,
+        "deadLettersRemaining": 0
+      }
+    },
+    {
+      "id": "EVT-4099",
+      "timestamp": "2026-12-10T16:05:00+05:30",
+      "tenant": "Meridian SaaS",
+      "tier": "Growth",
+      "service": "Analytics Pipeline",
+      "cluster": "us-east",
+      "type": "Quota Alert",
+      "amountUsd": 1850,
+      "latencyMs": 47,
+      "status": "Completed",
+      "owner": "Rani Jhadav",
+      "ownerAvatar": "assets/static/images/faces/3.jpg",
+      "summary": "Provisioned extra ClickHouse shard for high-cardinality event tags.",
+      "payload": {
+        "shards": 4,
+        "compressionRatio": "7.4x"
+      }
+    },
+    {
+      "id": "EVT-4098",
+      "timestamp": "2026-12-10T13:50:00+05:30",
+      "tenant": "ClearPay EU",
+      "tier": "Enterprise",
+      "service": "Billing Engine",
+      "cluster": "eu-west",
+      "type": "Security Audit",
+      "amountUsd": 0,
+      "latencyMs": 33,
+      "status": "Healthy",
+      "owner": "Singh Eknoor",
+      "ownerAvatar": "assets/static/images/faces/8.jpg",
+      "summary": "PCI-DSS token vault access audit logged zero anomalous requests.",
+      "payload": {
+        "auditWindowHours": 24,
+        "findings": 0
+      }
+    },
+    {
+      "id": "EVT-4097",
+      "timestamp": "2026-12-10T11:20:00+05:30",
+      "tenant": "Boreal Media",
+      "tier": "Starter",
+      "service": "Inference API",
+      "cluster": "us-east",
+      "type": "Subscription",
+      "amountUsd": 490,
+      "latencyMs": 36,
+      "status": "Completed",
+      "owner": "Liam Carter",
+      "ownerAvatar": "assets/static/images/faces/2.jpg",
+      "summary": "Self-serve Starter monthly billing renewed via card.",
+      "payload": {
+        "plan": "starter-monthly",
+        "autoRenew": true
+      }
+    }
+  ]
+}

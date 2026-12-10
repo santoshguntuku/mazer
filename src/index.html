@@ -1,4 +1,4 @@
-{% set title = 'Dashboard' %}
+{% set title = 'Operations Overview' %}
 {% set filename = 'index.html' %}
 
 {% extends 'src/layouts/master.html' %}
@@ -8,243 +8,121 @@
 {% endblock %}
 
 {% block content %}
-<div class="page-heading">
-    <h3>Profile Statistics</h3>
-</div> 
-<div class="page-content"> 
-    <section class="row">
-        <div class="col-12 col-lg-9">
-            <div class="row">
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon purple mb-2">
-                                        <i class="iconly-boldShow"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Profile Views</h6>
-                                    <h6 class="font-extrabold mb-0">112.000</h6>
-                                </div>
-                            </div> 
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card"> 
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon blue mb-2">
-                                        <i class="iconly-boldProfile"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Followers</h6>
-                                    <h6 class="font-extrabold mb-0">183.000</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon green mb-2">
-                                        <i class="iconly-boldAdd-User"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Following</h6>
-                                    <h6 class="font-extrabold mb-0">80.000</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon red mb-2">
-                                        <i class="iconly-boldBookmark"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Saved Post</h6>
-                                    <h6 class="font-extrabold mb-0">112</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+<div class="page-heading mb-4">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div>
+            <h3 class="mb-1">SaaS Operations Overview</h3>
+            <p class="text-subtitle text-muted mb-0">
+                Real-time billing, API throughput, cluster health, and event telemetry powered by <code>data.json</code> &amp; ES6 REST services.
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1"
+                data-bs-toggle="modal" data-bs-target="#jsonInspectorModal" id="open-json-inspector-btn">
+                <i class="bi bi-braces"></i> Inspect JSON
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1"
+                id="refresh-dashboard-btn">
+                <i class="bi bi-arrow-clockwise"></i> Sync Now
+            </button>
+            <button type="button" class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1"
+                data-bs-toggle="modal" data-bs-target="#logEventModal">
+                <i class="bi bi-plus-lg"></i> Log Event
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <div class="api-telemetry-bar mb-4" id="api-telemetry-bar">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="status-dot online"></span>
+            <span class="fw-semibold">Mock REST API Active</span>
+            <code id="telemetry-endpoint">GET /api/v1/overview</code>
+            <span class="pulse-badge pulse-badge-success" id="telemetry-status">200 OK</span>
+            <span class="text-muted" id="telemetry-latency">Latency: -- ms</span>
+        </div>
+        <div class="d-flex align-items-center gap-2 text-muted">
+            <span>Cluster: <strong id="telemetry-cluster">All Clusters</strong></span>
+            <span>&middot;</span>
+            <span id="telemetry-source">Source: ./data.json</span>
+        </div>
+    </div>
+
+    <div id="dashboard-error-banner" class="alert alert-danger d-none" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <span id="dashboard-error-text">Failed to load dashboard data.</span>
+    </div>
+
+    <section class="row g-3 mb-4" id="dashboard-kpis">
+        {% for i in [1, 2, 3, 4] %}
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card kpi-card h-100 mb-0">
+                <div class="card-body p-4">
+                    <div class="skeleton-shimmer mb-2" style="width: 55%;"></div>
+                    <div class="skeleton-shimmer mb-2" style="height: 1.75rem; width: 70%;"></div>
+                    <div class="skeleton-shimmer" style="width: 45%;"></div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Profile Visit</h4>
-                        </div>
-                        <div class="card-body">
-                            <div id="chart-profile-visit"></div>
-                        </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="row g-4">
+        <div class="col-12 col-xl-8">
+            <div class="card pulse-card mb-4">
+                <div class="card-header d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 pb-2">
+                    <div>
+                        <h4 class="mb-0">Revenue &amp; API Throughput</h4>
+                        <p class="text-muted text-xs mb-0">Monthly Recurring Revenue ($k) vs API Volume (M requests)</p>
                     </div>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Chart range switcher">
+                        <button type="button" class="btn btn-outline-primary range-toggle-btn" data-range="6m">6M</button>
+                        <button type="button" class="btn btn-primary range-toggle-btn active" data-range="12m">12M</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="chart-revenue-throughput" style="min-height: 310px;"></div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-12 col-xl-4">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Profile Visit</h4>
+
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-lg-5">
+                    <div class="card pulse-card h-100 mb-0">
+                        <div class="card-header pb-2">
+                            <h4 class="mb-0">Regional Traffic</h4>
+                            <p class="text-muted text-xs mb-0">Edge volume &amp; 12-interval trend</p>
                         </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-primary" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">Europe</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">862</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-europe"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-success" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">America</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">375</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-america"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-success" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">India</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">625</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-india"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-danger" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">Indonesia</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">1025</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-indonesia"></div>
-                                </div>
-                            </div>
+                        <div class="card-body" id="regional-traffic-list">
+                            <div class="skeleton-shimmer mb-3"></div>
+                            <div class="skeleton-shimmer mb-3"></div>
+                            <div class="skeleton-shimmer"></div>
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-xl-8">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Latest Comments</h4>
+                <div class="col-12 col-lg-7">
+                    <div class="card pulse-card h-100 mb-0">
+                        <div class="card-header d-flex justify-content-between align-items-center pb-2">
+                            <div>
+                                <h4 class="mb-0">Recent Operations &amp; Billing</h4>
+                                <p class="text-muted text-xs mb-0">Click any row to inspect payload or update status</p>
+                            </div>
+                            <a href="operations-audit.html" class="btn btn-sm btn-light-primary">View All</a>
                         </div>
-                        <div class="card-body">
+                        <div class="card-body pt-0">
                             <div class="table-responsive">
-                                <table class="table table-hover table-lg">
+                                <table class="table table-hover align-middle table-clickable mb-0">
                                     <thead>
                                         <tr>
-                                            <th>Name</th>
-                                            <th>Comment</th>
+                                            <th>Event</th>
+                                            <th>Tenant / Service</th>
+                                            <th>Status</th>
+                                            <th class="text-end">Impact</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody id="dashboard-events-tbody">
                                         <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/5.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Si Cantik</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">Congratulations on your graduation!</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/2.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Si Ganteng</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">Wow amazing design! Can you make another tutorial for
-                                                    this design?</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/8.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Singh Eknoor</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">What a stunning design! You are so talented and creative!</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/3.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Rani Jhadav</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">I love your design! It’s so beautiful and unique! How did you learn to do this?</p>
-                                            </td>
+                                            <td colspan="4" class="text-center py-4 text-muted">Loading events...</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -254,71 +132,198 @@
                 </div>
             </div>
         </div>
-        <div class="col-12 col-lg-3">
-            <div class="card">
-                <div class="card-body py-4 px-4">
-                    <div class="d-flex align-items-center">
-                        <div class="avatar avatar-xl">
-                            <img src="assets/static/images/faces/1.jpg" alt="Face 1">
+
+        <div class="col-12 col-xl-4">
+            <div class="card pulse-card mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar avatar-xl">
+                                <img id="profile-card-avatar" src="assets/static/images/faces/1.jpg" alt="Operator">
+                            </div>
+                            <div class="ms-3">
+                                <h5 class="font-bold mb-0" id="profile-card-name">Aarav Mehta</h5>
+                                <p class="text-muted text-sm mb-1" id="profile-card-handle">@aarav.sre</p>
+                                <span class="pulse-badge pulse-badge-success">
+                                    <span class="status-dot online"></span> On-Call Active
+                                </span>
+                            </div>
                         </div>
-                        <div class="ms-3 name">
-                            <h5 class="font-bold">John Duck</h5>
-                            <h6 class="text-muted mb-0">@johnducky</h6>
-                        </div>
+                        <a href="account-profile.html" class="btn btn-sm btn-outline-secondary" aria-label="Edit profile">
+                            <i class="bi bi-sliders"></i>
+                        </a>
                     </div>
                 </div>
             </div>
-            <div class="card">
-                <div class="card-header">
-                    <h4>Recent Messages</h4>
+
+            <div class="card pulse-card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center pb-2">
+                    <h4 class="mb-0">Cluster Health</h4>
+                    <span class="text-xs text-muted" id="cluster-count-label">3 regions</span>
                 </div>
-                <div class="card-content pb-4">
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/4.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">Hank Schrader</h5>
-                            <h6 class="text-muted mb-0">@johnducky</h6>
-                        </div>
-                    </div>
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/5.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">Dean Winchester</h5>
-                            <h6 class="text-muted mb-0">@imdean</h6>
-                        </div>
-                    </div>
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/1.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">John Dodol</h5>
-                            <h6 class="text-muted mb-0">@dodoljohn</h6>
-                        </div>
-                    </div>
-                    <div class="px-4">
-                        <button class='btn btn-block btn-xl btn-outline-primary font-bold mt-3'>Start Conversation</button>
-                    </div>
+                <div class="card-body" id="cluster-health-list">
+                    <div class="skeleton-shimmer mb-3"></div>
+                    <div class="skeleton-shimmer"></div>
                 </div>
-            </div> 
-            <div class="card">
-                <div class="card-header">
-                    <h4>Visitors Profile</h4>
+            </div>
+
+            <div class="card pulse-card mb-4">
+                <div class="card-header pb-2">
+                    <h4 class="mb-0">Revenue by Tier</h4>
+                    <p class="text-muted text-xs mb-0">MRR mix across customer plans</p>
                 </div>
                 <div class="card-body">
-                    <div id="chart-visitors-profile"></div>
+                    <div id="chart-plan-distribution" style="min-height: 260px;"></div>
+                    <div id="plan-breakdown-summary" class="mt-2"></div>
+                </div>
+            </div>
+
+            <div class="card pulse-card mb-0">
+                <div class="card-header pb-2">
+                    <h4 class="mb-0">Engineering Activity</h4>
+                </div>
+                <div class="card-body pt-2" id="team-activity-list">
+                    <div class="skeleton-shimmer mb-3"></div>
+                    <div class="skeleton-shimmer"></div>
                 </div>
             </div>
         </div>
     </section>
 </div>
+
+<!-- Log New Event Modal -->
+<div class="modal fade" id="logEventModal" tabindex="-1" aria-labelledby="logEventModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="log-event-form" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="logEventModalLabel">Log Operational or Billing Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="ev-tenant" class="form-label">Tenant / Workspace</label>
+                        <input type="text" class="form-control" id="ev-tenant" required
+                            placeholder="e.g., Acme Cloud Corp">
+                        <div class="invalid-feedback">Please enter a tenant or workspace name.</div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label for="ev-service" class="form-label">Service</label>
+                            <select class="form-select" id="ev-service">
+                                <option value="Auth Gateway">Auth Gateway</option>
+                                <option value="Billing Engine">Billing Engine</option>
+                                <option value="Inference API">Inference API</option>
+                                <option value="Webhook Relay">Webhook Relay</option>
+                                <option value="Analytics Pipeline">Analytics Pipeline</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label for="ev-cluster" class="form-label">Cluster</label>
+                            <select class="form-select" id="ev-cluster">
+                                <option value="us-east">US-East Prod</option>
+                                <option value="eu-west">EU-West Prod</option>
+                                <option value="staging">Staging EU-1</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label for="ev-type" class="form-label">Event Type</label>
+                            <select class="form-select" id="ev-type">
+                                <option value="Deployment">Deployment</option>
+                                <option value="Subscription">Subscription</option>
+                                <option value="Incident">Incident</option>
+                                <option value="Quota Alert">Quota Alert</option>
+                                <option value="Security Audit">Security Audit</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label for="ev-status" class="form-label">Status</label>
+                            <select class="form-select" id="ev-status">
+                                <option value="Healthy">Healthy</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Investigating">Investigating</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label for="ev-amount" class="form-label">Revenue Impact ($)</label>
+                            <input type="number" class="form-control" id="ev-amount" min="0" value="0">
+                        </div>
+                        <div class="col-6">
+                            <label for="ev-latency" class="form-label">Latency (ms)</label>
+                            <input type="number" class="form-control" id="ev-latency" min="1" value="32">
+                        </div>
+                    </div>
+                    <div class="mb-0">
+                        <label for="ev-summary" class="form-label">Summary</label>
+                        <textarea class="form-control" id="ev-summary" rows="2" required
+                            placeholder="Brief description of the change, billing event, or alert..."></textarea>
+                        <div class="invalid-feedback">Please provide a short event summary.</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">POST /api/v1/events</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Event Detail Inspector Modal -->
+<div class="modal fade" id="eventDetailModal" tabindex="-1" aria-labelledby="eventDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="eventDetailModalLabel">Event Telemetry Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="event-detail-body"></div>
+            <div class="modal-footer justify-content-between">
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-success" id="detail-mark-resolved-btn">
+                        <i class="bi bi-check-circle me-1"></i> Mark Resolved
+                    </button>
+                    <button type="button" class="btn btn-sm btn-warning" id="detail-mark-investigating-btn">
+                        <i class="bi bi-exclamation-circle me-1"></i> Flag Investigating
+                    </button>
+                </div>
+                <button type="button" class="btn btn-sm btn-light-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JSON Inspector Modal -->
+<div class="modal fade" id="jsonInspectorModal" tabindex="-1" aria-labelledby="jsonInspectorModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title mb-0" id="jsonInspectorModalLabel">Live Data Source Inspector</h5>
+                    <small class="text-muted">Backed by <code>./data.json</code> + localStorage state mutations</small>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <pre class="json-viewer-pre" id="json-inspector-pre">Loading JSON...</pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-outline-primary" id="copy-json-btn">
+                    <i class="bi bi-clipboard me-1"></i> Copy Snapshot
+                </button>
+                <button type="button" class="btn btn-sm btn-light-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
+
 {% block js %}
-<!-- Need: Apexcharts -->
 <script src="assets/extensions/apexcharts/apexcharts.min.js"></script>
 <script src="assets/static/js/pages/dashboard.js"></script>
 {% endblock %}
